@@ -1,4 +1,7 @@
 {
   "launch_mode": "original_exe",
-  "download_url": "https://github.com/zfyu222/bloodwood-dungeon-hanhua/releases/"
+  "download_url": "https://github.com/zfyu222/bloodwood-dungeon-hanhua/releases/",
+  "feedback_service": "GitHub Issues",
+  "feedback_name": "《血木地牢》汉化反馈",
+  "feedback_url": "https://github.com/zfyu222/bloodwood-dungeon-hanhua/issues"
 }

@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import zipfile
+from hashlib import sha256 as hash_bytes
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -132,9 +133,11 @@ def main():
             download_url=links["download_url"], mirror_url=links.get("mirror_url"),
             share_name=links.get("share_name"), feedback_url=links.get("feedback_url"),
             feedback_name=links.get("feedback_name"), mirror_code=links.get("mirror_code"), feedback_service=links.get("feedback_service", "腾讯文档"))
-    (root / "补丁说明.txt").write_text(
-        make_guide(guide, version, previous_changelog(DISPATCH, "Bloodwood Dungeon", version)),
-        encoding="utf-8-sig")
+    text = make_guide(guide, version, previous_changelog(DISPATCH, "Bloodwood Dungeon", version))
+    if not guide.mirror_url:
+        text = text.replace("请订阅github地址或者网盘地址，以便在补丁更新时获得通知",
+                            "请订阅 GitHub Releases，以便在补丁更新时获得通知。")
+    (root / "补丁说明.txt").write_text(text, encoding="utf-8-sig")
     checksums = {p.relative_to(root).as_posix(): sha256(p) for p in sorted(root.rglob("*")) if p.is_file()}
     (root / "SHA256SUMS.txt").write_text(
         "".join(f"{digest}  {name}\n" for name, digest in checksums.items()), encoding="utf-8")
@@ -145,6 +148,9 @@ def main():
         with zipfile.ZipFile(archive) as output:
             if output.testzip() or set(output.namelist()) != {*checksums, "SHA256SUMS.txt"}:
                 raise ValueError("ZIP verification failed.")
+            for name, expected in checksums.items():
+                if hash_bytes(output.read(name)).hexdigest() != expected:
+                    raise ValueError(f"ZIP member did not match its checksum: {name}")
     print(archive if args.archive else root)
 
 

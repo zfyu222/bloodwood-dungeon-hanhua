@@ -84,3 +84,5 @@ python Scripts/build_patch.py --image-patch ReleaseAssets/title --output Work/re
 - 首版文件名为 `Bloodwood Dungeon_子非鱼汉化1.0.zip`，适用 Steam Windows Build 23077996。安装包从玩家本机原件重建三份游戏资源，并安装中文字体及字体支持组件。
 - 在含中文与空格的路径隔离验证安装、重复安装、卸载、重装与异常原件保护。
 - [发布封面](Dispatch/Artwork/title.png)使用原创插画，见[制作记录](Dispatch/Artwork/source.json)。
+
+- v1.0 的 ZIP 已解压回放安装、重复安装和卸载。ZIP 的 SHA-256 为 `45f61776dca7d6a01e906bfbbf2f30d56a8db2f3e13f417c7ad2662ce6fc7da8`。
