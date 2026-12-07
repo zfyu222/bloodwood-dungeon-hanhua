@@ -1,0 +1,36 @@
+{
+  "57c359c4950d1cf29d2fbc1f8c5d3180bd1744171b508c0b4c3dadd8b86b0600": {
+    "font_weight": 900,
+    "text_rgba": [
+      252,
+      251,
+      247,
+      255
+    ],
+    "stroke_width": 1,
+    "stroke_rgba": [
+      252,
+      251,
+      247,
+      255
+    ],
+    "shadow": {
+      "offset": [
+        8,
+        7
+      ],
+      "rgba": [
+        13,
+        10,
+        10,
+        255
+      ],
+      "blur": 0
+    },
+    "halo": {
+      "alpha": 0
+    },
+    "tracking": 0.26,
+    "max_font_size": 118
+  }
+}

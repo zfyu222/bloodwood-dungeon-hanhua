@@ -1,0 +1,11 @@
+{
+  "workflow": "custom",
+  "backend": "api",
+  "escalation_backend": "api",
+  "source_language": "英语",
+  "target_language": "简体中文",
+  "placeholder_family_overrides": {
+    "square_bracket": "\\[(?:ENEMY|DAMAGE)\\]"
+  },
+  "style": "朴实、略带阴郁的奇幻冒险书叙事。保持第二人称、动作细节和人物说话的个性。选项和地图标签简短清楚，战斗及物品属性术语统一。游戏暂名『血木地牢』，Bloodwood 确指地名时用『血木林』，Greymarsh 沿用『灰沼』，King Hraga 沿用『赫拉加王』。保留变量、标签和分段。战斗、物品和镜阵方位含运行时拼接片段，按字段语境让译文能与敌名、数值或方位直接连接。"
+}

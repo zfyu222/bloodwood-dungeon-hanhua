@@ -1,0 +1,8 @@
+{
+  "workflow": "custom",
+  "backend": "api",
+  "escalation_backend": "api",
+  "source_language": "英语",
+  "target_language": "简体中文",
+  "style": "这是透明标题和原版品牌图的五条已确认图像文字。BLOODWOOD DUNGEON 是主菜单正标题，译成《血木地牢》的纯标题“血木地牢”，不加书名号。其他四条属于 Unity 启动画面、开发商署名或未启用的 Greymarsh 宣传组件，像素需保留，译文逐字照录原文（包括大小写和注册商标符号）。"
+}

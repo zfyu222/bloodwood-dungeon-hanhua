@@ -1,0 +1,15 @@
+{
+  "script": "latin",
+  "negative_samples": 12,
+  "weak_samples": 8,
+  "ordinary_samples": 5,
+  "qwen_batch": 60,
+  "seed": 42,
+  "images": {
+    "sharedassets1.assets_9.png": {"known_text": true, "risks": ["art"]},
+    "sharedassets1.assets_53.png": {"known_text": true, "risks": ["art"]},
+    "sharedassets1.assets_68.png": {"known_text": true, "risks": ["art"]},
+    "sharedassets1.assets_30.png": {"known_text": true, "risks": ["art"]},
+    "globalgamemanagers.assets_3.png": {"known_text": true, "risks": ["art"]}
+  }
+}

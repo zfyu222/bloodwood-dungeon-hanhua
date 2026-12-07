@@ -1,0 +1,4 @@
+# Keep the exact source CSV bytes bound by the resource mapping and translation workflow.
+/bloodwood-dungeon_text.csv -text
+/bloodwood-dungeon_images_text.csv -text
+*_text_translated.csv -text

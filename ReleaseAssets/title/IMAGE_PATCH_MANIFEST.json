@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "stage": "final",
+  "mode": "texture",
+  "look": "matched",
+  "status": "ready_for_engine_adapter",
+  "installed": false,
+  "files": [
+    {
+      "image_id": "57c359c4950d1cf29d2fbc1f8c5d3180bd1744171b508c0b4c3dadd8b86b0600",
+      "path": "images/57c359c4950d1cf29d2fbc1f8c5d3180bd1744171b508c0b4c3dadd8b86b0600.png",
+      "sha256": "fd351f3d79b260ff818a22ad446b7a74a7dfdf4fff4dd51719e9e4e9115ac658"
+    }
+  ],
+  "entries": [
+    {
+      "image_id": "57c359c4950d1cf29d2fbc1f8c5d3180bd1744171b508c0b4c3dadd8b86b0600",
+      "box": [
+        376.0,
+        505.125,
+        1758.0,
+        625.5
+      ],
+      "text": "血木地牢",
+      "csv_row": 5
+    }
+  ],
+  "translation_csv_sha256": "8408e61d32a51cc8623f0e974779bda011995297d55622d61fcbc5d91e7fe380",
+  "visual_review": {
+    "status": "static_pass",
+    "scope": "explicit_collected_ids_only"
+  }
+}

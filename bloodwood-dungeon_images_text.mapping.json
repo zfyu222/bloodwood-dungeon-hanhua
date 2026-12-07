@@ -1,0 +1,215 @@
+{
+  "schema": 2,
+  "csv_sha256": "941f2f82f91524cd75cfba11a376fee375b11c6ef5efa04d3c5f40ebc172280a",
+  "records": 5,
+  "regions": [
+    {
+      "csv_row": 1,
+      "image_id": "aaa6a82335a2384dc71f2fe4cb8cf6888ffe0cee1f8d05417ca1576c81d20a21",
+      "region_id": "confirmed-aaa6a82335a2384d-0",
+      "box": [
+        0.0,
+        373.76,
+        481.28,
+        622.592
+      ],
+      "sources": [
+        {
+          "path": "globalgamemanagers.assets_3.png",
+          "file_sha256": "52544ef66cd085b45124d7fc7f1f943a7e1968ef8d10dd23310c323af9aad307",
+          "image_id": "aaa6a82335a2384dc71f2fe4cb8cf6888ffe0cee1f8d05417ca1576c81d20a21",
+          "width": 2048,
+          "height": 1024,
+          "provenance": {
+            "asset_file": "globalgamemanagers.assets",
+            "path_id": 3,
+            "name": "Splash Screen Unity Logo",
+            "width": 2048,
+            "height": 1024
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "Unity 启动画面品牌字样，图标居中，两边是文字。保留品牌。",
+        "reviewer_type": "conversation_agent",
+        "model_label": "GPT-6",
+        "evidence": "tiered\\agent\\3e1037ceffcf6a90316876d96db6d77e8dfa8296b6d08abeaa8f4de820c24c52\\12.png",
+        "package_hash": "0e91f09e7ce73d62c1f7f42417366d98e52937c7b9085020c3cd3d3ebd7f8ef1"
+      }
+    },
+    {
+      "csv_row": 2,
+      "image_id": "aaa6a82335a2384dc71f2fe4cb8cf6888ffe0cee1f8d05417ca1576c81d20a21",
+      "region_id": "confirmed-aaa6a82335a2384d-1",
+      "box": [
+        1193.984,
+        387.072,
+        2048.0,
+        673.792
+      ],
+      "sources": [
+        {
+          "path": "globalgamemanagers.assets_3.png",
+          "file_sha256": "52544ef66cd085b45124d7fc7f1f943a7e1968ef8d10dd23310c323af9aad307",
+          "image_id": "aaa6a82335a2384dc71f2fe4cb8cf6888ffe0cee1f8d05417ca1576c81d20a21",
+          "width": 2048,
+          "height": 1024,
+          "provenance": {
+            "asset_file": "globalgamemanagers.assets",
+            "path_id": 3,
+            "name": "Splash Screen Unity Logo",
+            "width": 2048,
+            "height": 1024
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "Unity 启动画面品牌字样，图标居中，两边是文字。保留品牌。",
+        "reviewer_type": "conversation_agent",
+        "model_label": "GPT-6",
+        "evidence": "tiered\\agent\\3e1037ceffcf6a90316876d96db6d77e8dfa8296b6d08abeaa8f4de820c24c52\\12.png",
+        "package_hash": "0e91f09e7ce73d62c1f7f42417366d98e52937c7b9085020c3cd3d3ebd7f8ef1"
+      }
+    },
+    {
+      "csv_row": 3,
+      "image_id": "0856b748af2452f821ef2a8637a667103edf8d94e5dd55d278dc58af2ad6e6ca",
+      "region_id": "confirmed-0856b748af2452f8-0",
+      "box": [
+        85.0,
+        236.128,
+        918.0,
+        323.736
+      ],
+      "sources": [
+        {
+          "path": "sharedassets0.assets_3.png",
+          "file_sha256": "cab750eec848d41dca6c0642cb0948a5e53638b73111086377e3416e11ff9775",
+          "image_id": "0856b748af2452f821ef2a8637a667103edf8d94e5dd55d278dc58af2ad6e6ca",
+          "width": 1000,
+          "height": 376,
+          "provenance": {
+            "asset_file": "sharedassets0.assets",
+            "path_id": 3,
+            "name": "Nimavoha-logga",
+            "width": 1000,
+            "height": 376
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "开发商图标下方有银色小写署名。保留品牌。",
+        "reviewer_type": "conversation_agent",
+        "model_label": "GPT-6",
+        "evidence": "tiered\\agent\\3e1037ceffcf6a90316876d96db6d77e8dfa8296b6d08abeaa8f4de820c24c52\\1.png",
+        "package_hash": "0e91f09e7ce73d62c1f7f42417366d98e52937c7b9085020c3cd3d3ebd7f8ef1"
+      }
+    },
+    {
+      "csv_row": 4,
+      "image_id": "1476bc1089de2e9df44db677cd8701dd8b61bfaeea218c49b81c3639f37a53f7",
+      "region_id": "confirmed-1476bc1089de2e9d-0",
+      "box": [
+        0.0,
+        0.0,
+        1280.0,
+        229.0
+      ],
+      "sources": [
+        {
+          "path": "sharedassets1.assets_30.png",
+          "file_sha256": "fff4f4e9d597cc06fd9a663dfb8fb166e3650d16494069ccf063ba75fde04cee",
+          "image_id": "1476bc1089de2e9df44db677cd8701dd8b61bfaeea218c49b81c3639f37a53f7",
+          "width": 1280,
+          "height": 229,
+          "provenance": {
+            "asset_file": "sharedassets1.assets",
+            "path_id": 30,
+            "name": "thumbnail_Greymarch_MainMenu_logo",
+            "width": 1280,
+            "height": 229
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "米白字面红色投影的 Greymarsh 标题，场景中位于闲置的宣传组件。",
+        "reviewer_type": "conversation_agent",
+        "model_label": "GPT-6",
+        "evidence": "tiered\\agent\\3e1037ceffcf6a90316876d96db6d77e8dfa8296b6d08abeaa8f4de820c24c52\\19.png",
+        "package_hash": "0e91f09e7ce73d62c1f7f42417366d98e52937c7b9085020c3cd3d3ebd7f8ef1"
+      }
+    },
+    {
+      "csv_row": 5,
+      "image_id": "57c359c4950d1cf29d2fbc1f8c5d3180bd1744171b508c0b4c3dadd8b86b0600",
+      "region_id": "confirmed-57c359c4950d1cf2-0",
+      "box": [
+        376.0,
+        505.125,
+        1758.0,
+        625.5
+      ],
+      "sources": [
+        {
+          "path": "sharedassets1.assets_53.png",
+          "file_sha256": "28cf4030c1f5cac55abbf216275bae047a57f6b8e99606d7205f2ed91be917a1",
+          "image_id": "57c359c4950d1cf29d2fbc1f8c5d3180bd1744171b508c0b4c3dadd8b86b0600",
+          "width": 2000,
+          "height": 1125,
+          "provenance": {
+            "asset_file": "sharedassets1.assets",
+            "path_id": 53,
+            "name": "BloodwoodDungeonText2",
+            "width": 2000,
+            "height": 1125
+          }
+        },
+        {
+          "path": "sharedassets1.assets_68.png",
+          "file_sha256": "28cf4030c1f5cac55abbf216275bae047a57f6b8e99606d7205f2ed91be917a1",
+          "image_id": "57c359c4950d1cf29d2fbc1f8c5d3180bd1744171b508c0b4c3dadd8b86b0600",
+          "width": 2000,
+          "height": 1125,
+          "provenance": {
+            "asset_file": "sharedassets1.assets",
+            "path_id": 68,
+            "name": "BloodwoodDungeonText2",
+            "width": 2000,
+            "height": 1125
+          }
+        },
+        {
+          "path": "sharedassets1.assets_9.png",
+          "file_sha256": "28cf4030c1f5cac55abbf216275bae047a57f6b8e99606d7205f2ed91be917a1",
+          "image_id": "57c359c4950d1cf29d2fbc1f8c5d3180bd1744171b508c0b4c3dadd8b86b0600",
+          "width": 2000,
+          "height": 1125,
+          "provenance": {
+            "asset_file": "sharedassets1.assets",
+            "path_id": 9,
+            "name": "BloodwoodDungeonText2",
+            "width": 2000,
+            "height": 1125
+          }
+        }
+      ],
+      "confirmation": {
+        "status": "agent_visual_confirmed",
+        "reason": "原尺寸确认白色字面黑色投影，是主菜单标题。",
+        "reviewer_type": "conversation_agent",
+        "model_label": "GPT-6",
+        "evidence": "tiered\\agent\\3e1037ceffcf6a90316876d96db6d77e8dfa8296b6d08abeaa8f4de820c24c52\\6.png",
+        "package_hash": "0e91f09e7ce73d62c1f7f42417366d98e52937c7b9085020c3cd3d3ebd7f8ef1"
+      }
+    }
+  ],
+  "scan_hash": "e7e890526ceb5a6111bad6ff7fc1086fa4d58cb231c2ca3266f842641000555d",
+  "plan_hash": "e6354e250af7a955e3419f661bc764cd930e7eb73bc0d3c3c53a0b4bb87b3675",
+  "unresolved_image_ids": [],
+  "scope": "visually_confirmed_subset",
+  "human_approval": false
+}
