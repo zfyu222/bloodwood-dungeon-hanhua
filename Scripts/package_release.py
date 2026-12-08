@@ -34,7 +34,7 @@ def write_json(path, data):
 
 def stage(root, manifest, payload):
     helper = root / "汉化工具"
-    helper.mkdir(parents=True)
+    helper.mkdir(parents=True, exist_ok=True)
     delta_tool = helper / "asset_delta.ps1"
     shutil.copyfile(DELTA_TOOLS / "release_asset_delta.ps1", delta_tool)
     template = (TOOLS / "player_installer.ps1").read_text(encoding="utf-8-sig")
@@ -61,13 +61,15 @@ def stage(root, manifest, payload):
                 config["originals"].append(dict(path=relative, sha256=stock_hash))
                 base = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
                         "-File", str(delta_tool)]
+                delta = replay / f"{index}.delta"
                 subprocess.run([*base, "-Action", "create", "-Original", str(stock),
-                                "-InputPath", str(target), "-OutputPath", str(destination)], check=True)
+                                "-InputPath", str(target), "-OutputPath", str(delta)], check=True)
                 rebuilt = replay / f"{index}.bin"
                 subprocess.run([*base, "-Action", "apply", "-Original", str(stock),
-                                "-InputPath", str(destination), "-OutputPath", str(rebuilt)], check=True)
+                                "-InputPath", str(delta), "-OutputPath", str(rebuilt)], check=True)
                 if sha256(rebuilt) != item["sha256"]:
                     raise ValueError(f"Delta roundtrip failed: {relative}")
+                shutil.copyfile(delta, destination)
                 row["delta_sha256"] = sha256(destination)
             else:
                 shutil.copyfile(target, destination)
@@ -113,10 +115,11 @@ def main():
     root = DISPATCH / "Files" if args.archive else args.stage.resolve()
     manifest["staged_files"] = []
     stage(root, manifest, payload)
+    helper_files = ("asset_delta.ps1", "patch.ps1", "config.json", "NotoSerifSC-OFL.txt")
+    auxiliary_names = ["安装汉化.cmd", "卸载汉化.cmd", *(f"汉化工具/{name}" for name in helper_files)]
     auxiliary = [
-        dict(path=p.relative_to(root).as_posix(), sha256=sha256(p), size=p.stat().st_size)
-        for p in sorted(root.rglob("*")) if p.is_file()
-        and p.relative_to(root).parts[0] != "汉化文件"
+        dict(path=name, sha256=sha256(root / name), size=(root / name).stat().st_size)
+        for name in auxiliary_names
     ]
     write_json(root / "PATCH_MANIFEST.json",
                dict(archive=archive.name, created=args.release_date, install_mode="script",
@@ -138,7 +141,9 @@ def main():
         text = text.replace("请订阅github地址或者网盘地址，以便在补丁更新时获得通知",
                             "请订阅 GitHub Releases，以便在补丁更新时获得通知。")
     (root / "补丁说明.txt").write_text(text, encoding="utf-8-sig")
-    checksums = {p.relative_to(root).as_posix(): sha256(p) for p in sorted(root.rglob("*")) if p.is_file()}
+    archive_names = [row["archive_path"] for row in manifest["staged_files"]]
+    archive_names.extend([*auxiliary_names, "PATCH_MANIFEST.json", "补丁说明.txt"])
+    checksums = {name: sha256(root / name) for name in sorted(archive_names)}
     (root / "SHA256SUMS.txt").write_text(
         "".join(f"{digest}  {name}\n" for name, digest in checksums.items()), encoding="utf-8")
     if args.archive:

@@ -2,7 +2,6 @@ using System;
 using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace BloodwoodDungeonChinese
 {
@@ -17,7 +16,18 @@ namespace BloodwoodDungeonChinese
                 var rect = label.rectTransform;
                 var parent = rect.parent;
                 if (parent == null) continue;
-                if (parent.name.StartsWith("OptionButton", StringComparison.Ordinal))
+                if (parent.name == "Image" && HasAncestor(parent, "SideBar"))
+                {
+                    LayoutSidebarLabel(label, (RectTransform)parent);
+                }
+                else if (label.name == "Text (TMP)" && label.text.Any(IsHan)
+                    && HasAncestor(parent, "MapsProper") && parent.GetComponent<UnityEngine.UI.Image>() != null)
+                {
+                    label.margin = new Vector4(2, 2, 2, 2);
+                    label.lineSpacing = 12;
+                    Fit(label, label.fontSize * 0.8f, TextWrappingModes.NoWrap);
+                }
+                else if (parent.name.StartsWith("OptionButton", StringComparison.Ordinal))
                 {
                     rect.anchorMin = Vector2.zero;
                     rect.anchorMax = Vector2.one;
@@ -55,13 +65,18 @@ namespace BloodwoodDungeonChinese
                     label.verticalAlignment = VerticalAlignmentOptions.Middle;
                     Fit(label, 14, TextWrappingModes.NoWrap);
                 }
-                else if (label.name == "StatsDetailed" || label.name == "StatsDetailedNumbers")
+                else if (label.name == "StatsDetailed")
                 {
-                    AlignStatsRows(label);
+                    LayoutStatColumns(label, FindText(parent, "StatsDetailedNumbers"), 7, 57, false);
                 }
                 else if (label.name == "Stats")
                 {
-                    AlignCombatStats(label, parent.Find("StatsNumbers")?.GetComponent<TextMeshProUGUI>());
+                    if (parent.name == "Hero" || parent.name == "Enemy")
+                        AlignArenaRows(label, parent, "FightingPowerStat", "TacticsStat", "LuckStat", "InTotalStat");
+                    else if (parent.name == "StatsSection")
+                        LayoutDamageRows(label, parent);
+                    else if (parent.name == "HeroStats" || parent.name == "OpponentStats")
+                        LayoutStatColumns(label, FindText(parent, "StatsNumbers"), 4, 35, parent.name == "OpponentStats");
                 }
                 else if (parent.name == "Texts" && label.name.EndsWith("Description", StringComparison.Ordinal))
                 {
@@ -122,6 +137,25 @@ namespace BloodwoodDungeonChinese
 
         private static bool IsHan(char value) => value >= '\u3400' && value <= '\u9fff';
 
+        private static bool HasAncestor(Transform item, string name)
+        {
+            for (; item != null; item = item.parent)
+                if (item.name == name) return true;
+            return false;
+        }
+
+        private static void LayoutSidebarLabel(TextMeshProUGUI label, RectTransform image)
+        {
+            var rect = label.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = new Vector2(0, image.rect.yMin + 34);
+            rect.sizeDelta = new Vector2(image.rect.width - 32, 44);
+            label.margin = Vector4.zero;
+            label.alignment = TextAlignmentOptions.Midline;
+            label.fontSize = 26;
+            Fit(label, 20, TextWrappingModes.NoWrap);
+        }
+
         private static void Fit(TextMeshProUGUI label, float minimum, TextWrappingModes wrapping)
         {
             label.fontSizeMax = label.fontSize;
@@ -159,78 +193,133 @@ namespace BloodwoodDungeonChinese
             Fit(label, 12, TextWrappingModes.NoWrap);
         }
 
-        private static void AlignStatsRows(TextMeshProUGUI label)
+        private static TextMeshProUGUI FindText(Transform parent, string name)
         {
-            var rect = label.rectTransform;
-            var lines = rect.parent.GetComponentsInChildren<Image>(true)
-                .Where(image => image.name.StartsWith("spracklig", StringComparison.Ordinal))
-                .Select(image => rect.InverseTransformPoint(image.rectTransform.TransformPoint(
-                    image.rectTransform.rect.center)).y)
-                .OrderByDescending(y => y).ToArray();
-            var dividers = lines.Where((y, i) => i == 0 || lines[i - 1] - y > 2).ToArray();
-            if (dividers.Length != 6) return;
-            label.textWrappingMode = TextWrappingModes.NoWrap;
-            label.overflowMode = TextOverflowModes.Overflow;
-            var centers = new float[dividers.Length + 1];
-            centers[0] = dividers[0] + (dividers[0] - dividers[1]) / 2;
-            for (int i = 1; i < dividers.Length; i++)
-                centers[i] = (dividers[i - 1] + dividers[i]) / 2;
-            centers[dividers.Length] = dividers[dividers.Length - 1]
-                - (dividers[dividers.Length - 2] - dividers[dividers.Length - 1]) / 2;
-            label.OnPreRenderText += info => CenterRows(info, centers);
-            label.SetVerticesDirty();
+            return parent.Find(name)?.GetComponent<TextMeshProUGUI>();
         }
 
-        private static void CenterRows(TMP_TextInfo info, float[] centers)
+        private static Vector3 PointIn(Transform frame, RectTransform rect, float x, float y)
         {
-            if (info.lineCount != centers.Length) return;
-            for (int row = 0; row < info.lineCount; row++)
-            {
-                var line = info.lineInfo[row];
-                float center = InkCenter(info, line);
-                if (float.IsNaN(center)) continue;
-                float offset = centers[row] - center;
-                for (int i = line.firstCharacterIndex; i <= line.lastCharacterIndex; i++)
-                {
-                    var character = info.characterInfo[i];
-                    if (!character.isVisible) continue;
-                    var vertices = info.meshInfo[character.materialReferenceIndex].vertices;
-                    for (int corner = 0; corner < 4; corner++)
-                        vertices[character.vertexIndex + corner].y += offset;
-                }
-            }
+            return frame.InverseTransformPoint(rect.TransformPoint(new Vector3(x, y, 0)));
         }
 
-        private static float InkCenter(TMP_TextInfo info, TMP_LineInfo line)
+        private static float LeftEdge(TextMeshProUGUI label, Transform frame)
         {
-            float top = float.NegativeInfinity;
-            float bottom = float.PositiveInfinity;
-            for (int i = line.firstCharacterIndex; i <= line.lastCharacterIndex; i++)
-            {
-                var character = info.characterInfo[i];
-                if (!character.isVisible) continue;
-                top = Mathf.Max(top, character.topLeft.y);
-                bottom = Mathf.Min(bottom, character.bottomLeft.y);
-            }
-            return (top + bottom) / 2;
+            return PointIn(frame, label.rectTransform, label.rectTransform.rect.xMin + label.margin.x, 0).x;
         }
 
-        private static void AlignCombatStats(TextMeshProUGUI labels, TextMeshProUGUI numbers)
+        private static float RightEdge(TextMeshProUGUI label, Transform frame)
+        {
+            return PointIn(frame, label.rectTransform, label.rectTransform.rect.xMax - label.margin.z, 0).x;
+        }
+
+        private static float ValueCenter(TextMeshProUGUI value, Transform frame)
+        {
+            var rect = value.rectTransform;
+            return PointIn(frame, rect, 0, rect.rect.center.y + (value.margin.w - value.margin.y) * 0.5f).y;
+        }
+
+        private static void LayoutStatColumns(TextMeshProUGUI labels, TextMeshProUGUI numbers, int count,
+            float spacing, bool leadingBlank)
         {
             if (numbers == null) return;
-            labels.textWrappingMode = TextWrappingModes.NoWrap;
-            float[] centers = Array.Empty<float>();
-            labels.OnPreRenderText += info => CenterRows(info, centers);
-            numbers.OnPreRenderText += info =>
+            // The full inventory panel rotates both columns by 90 degrees
+            // relative to their parent. Use the label's reading axes.
+            var frame = labels.transform;
+            float left = LeftEdge(labels, frame);
+            float right = RightEdge(numbers, frame);
+            var rect = numbers.rectTransform;
+            float first = PointIn(frame, rect, 0, rect.rect.yMax - numbers.margin.y).y
+                - numbers.fontSize * 0.6f - (leadingBlank ? spacing : 0);
+            var rows = Enumerable.Range(0, count).Select(i => first - i * spacing).ToArray();
+            float split = Mathf.Lerp(left, right, count == 7 ? 0.66f : 0.57f);
+            BindRows(labels, frame, rows, left, split - 5, spacing - 5);
+            BindRows(numbers, frame, rows, split + 5, right, spacing - 5, rightAligned: true);
+        }
+
+        private static void AlignArenaRows(TextMeshProUGUI labels, Transform frame, params string[] fields)
+        {
+            var values = fields.Select(field => FindText(frame, field)).ToArray();
+            if (values.Any(value => value == null)) return;
+            var rows = values.Select(value => ValueCenter(value, frame)).ToArray();
+            float left = LeftEdge(labels, frame);
+            float split = values.Min(value => LeftEdge(value, frame));
+            BindRows(labels, frame, rows, left, split - 10, 42);
+            for (int i = 0; i < values.Length; i++)
+                BindRows(values[i], frame, new[] { rows[i] }, split, RightEdge(values[i], frame), 42,
+                    rightAligned: true);
+
+            var bar = FindText(frame, "Bar");
+            if (bar != null && rows.Length == 4)
             {
-                var rows = info.lineInfo.Take(info.lineCount).Select(line => InkCenter(info, line))
-                    .Where(center => !float.IsNaN(center)).ToArray();
-                if (rows.Length != 4) return;
-                centers = rows.Select(center => labels.rectTransform.InverseTransformPoint(
-                    numbers.rectTransform.TransformPoint(new Vector3(0, center, 0))).y)
-                    .ToArray();
-                labels.ForceMeshUpdate();
+                // Allow the roll to keep every dot inside the space before the dice.
+                float middle = (rows[2] + rows[3]) * 0.5f;
+                BindRows(bar, frame, new[] { middle }, LeftEdge(bar, frame),
+                    RightEdge(values[0], frame) + 240, 34);
+            }
+        }
+
+        private static void LayoutDamageRows(TextMeshProUGUI labels, Transform frame)
+        {
+            bool heroHit = frame.parent.name == "Arena2HeroIsHit";
+            AlignArenaRows(labels, frame, heroHit ? "EnemyStrengthStat" : "HeroStrengthStat",
+                heroHit ? "EnemyLuckStat" : "HeroLuckStat", heroHit ? "HeroArmorStat" : "EnemyArmorStat");
+            var total = FindText(frame, "TotalDamageText");
+            var result = FindText(frame, heroHit ? "TotalDamageToHeroStat" : "TotalDamageToEnemyStat");
+            if (total == null || result == null) return;
+            float left = LeftEdge(labels, frame);
+            float right = RightEdge(result, frame);
+            float center = ValueCenter(total, frame);
+            BindRows(total, frame, new[] { center }, left, right, 42);
+            BindRows(result, frame, new[] { ValueCenter(result, frame) }, left, right, 42);
+        }
+
+        // The game's numeric fields are populated throughout the dice and save
+        // flows. Apply the same cells whenever TMP regenerates their glyphs.
+        private static void BindRows(TextMeshProUGUI label, Transform frame, float[] centers, float left,
+            float right, float height, bool rightAligned = false)
+        {
+            if (right <= left) return;
+            label.enableAutoSizing = false;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.overflowMode = TextOverflowModes.Overflow;
+            label.OnPreRenderText += info =>
+            {
+                int row = 0;
+                for (int lineIndex = 0; lineIndex < info.lineCount && row < centers.Length; lineIndex++)
+                {
+                    var line = info.lineInfo[lineIndex];
+                    var low = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+                    var high = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+                    for (int i = line.firstCharacterIndex; i <= line.lastCharacterIndex; i++)
+                    {
+                        var character = info.characterInfo[i];
+                        if (!character.isVisible) continue;
+                        low = Vector2.Min(low, PointIn(frame, label.rectTransform, character.bottomLeft.x, character.bottomLeft.y));
+                        high = Vector2.Max(high, PointIn(frame, label.rectTransform, character.topRight.x, character.topRight.y));
+                    }
+                    if (float.IsInfinity(low.x)) continue;
+                    float scale = Mathf.Min(1, (right - left) / (high.x - low.x), height / (high.y - low.y));
+                    float anchor = rightAligned ? high.x : low.x;
+                    float x = rightAligned ? right : left;
+                    float y = centers[row++];
+                    for (int i = line.firstCharacterIndex; i <= line.lastCharacterIndex; i++)
+                    {
+                        var character = info.characterInfo[i];
+                        if (!character.isVisible) continue;
+                        var vertices = info.meshInfo[character.materialReferenceIndex].vertices;
+                        for (int corner = 0; corner < 4; corner++)
+                        {
+                            int index = character.vertexIndex + corner;
+                            Vector3 point = frame.InverseTransformPoint(label.transform.TransformPoint(vertices[index]));
+                            point.x = x + (point.x - anchor) * scale;
+                            point.y = y + (point.y - (low.y + high.y) * 0.5f) * scale;
+                            vertices[index] = label.transform.InverseTransformPoint(frame.TransformPoint(point));
+                        }
+                    }
+                }
             };
+            label.SetVerticesDirty();
         }
     }
 }

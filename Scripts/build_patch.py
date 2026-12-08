@@ -64,6 +64,27 @@ def bind_battle_strings(replacements):
         replacements[suffix_key] = {"Source": ".", "Target": suffix}
 
 
+def bind_generated_labels(replacements):
+    # The compiler places captured death and failure callbacks in nested types.
+    # Bind their UI strings to the already approved battle-ending translations.
+    for slot, source, approved_slot in (
+        ("060002AE/IL_0050", "Or has it?", "060001F5/IL_0070"),
+        ("060002AE/IL_00AE", "Return to the main menu.", "060001F5/IL_00B1"),
+        ("060002B0/IL_003F", "Or has it?", "060001F5/IL_0070"),
+        ("060002B0/IL_009D", "Return to the main menu.", "060001F5/IL_00B1"),
+    ):
+        approved = replacements[f"{MANAGED_RESOURCE}#{approved_slot}"]
+        if approved["Source"] != source:
+            raise ValueError(f"Unexpected ending label source: {approved_slot}")
+        replacements[f"{MANAGED_RESOURCE}#{slot}"] = approved.copy()
+
+    # SaveSystem formats this prefix for the load-menu button. Save data and
+    # its filesystem keys are independent of the displayed prefix.
+    replacements[f"{MANAGED_RESOURCE}#06000245/IL_004E"] = {
+        "Source": "Game started ", "Target": "开局时间：",
+    }
+
+
 def write_scene(resolver, output, data_dir):
     changes = {}
     expected = defaultdict(dict)
@@ -189,6 +210,7 @@ def main():
     files = write_scene(resolver, output, args.game_data)
     resolver.finish()
     bind_battle_strings(replacements)
+    bind_generated_labels(replacements)
     files.update(write_images(args.image_patch, output, args.game_data))
     temporary = PROJECT / "Work/managed-replacements.json"
     temporary.write_text(json.dumps(replacements, ensure_ascii=False), encoding="utf-8")
@@ -199,7 +221,7 @@ def main():
                     "-c", "Release", "--", str(verify_source(ASSEMBLY, args.game_data)),
                     str(output / ASSEMBLY), str(temporary), str(bootstrap)], check=True)
     font_name = "BloodwoodDungeonChinese.ttf"
-    build_font([*column(translation), "血木林"], output / font_name)
+    build_font([*column(translation), *(row["Target"] for row in replacements.values()), "血木林"], output / font_name)
     files.update((ASSEMBLY, "Managed/BloodwoodDungeonChinese.dll", font_name))
     manifest = {
         "translation_sha256": sha(translation),
